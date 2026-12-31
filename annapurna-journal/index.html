@@ -41,7 +41,7 @@ footer{text-align:center;padding:48px 20px}
 <dialog onclick="this.close()"><img id="big" alt=""></dialog>
 
 <script>
-// EDIT ONLY THIS LIST. type: "Winning" or "Participation"
+// EDIT ONLY THIS LIST. type: "Winning", "Participation" or "Skills and courses"
 const certs = [
   {"file": "spinovate.jpeg", "title": "Resonance 2.0 Spinovate, winning position", "year": 0, "type": "Winning"},
   {"file": "campuscrew-excellence.png", "title": "CampusCrew Certificate of Excellence", "year": 2026, "type": "Winning"},
@@ -68,8 +68,8 @@ const dlg = document.querySelector("dialog");
   certs.filter(c => c.type === type).sort((a, b) => b.year - a.year).forEach(c => {
     const f = document.createElement("figure");
     f.tabIndex = 0;
-    f.innerHTML = `<img src="${c.file}" alt="${c.title}" loading="lazy"><figcaption>${c.title}${c.year ? ", " + c.year : ""}</figcaption>`;
-    const open = () => { big.src = `${c.file}`; big.alt = c.title; dlg.showModal(); };
+    f.innerHTML = `<img src="certificates/${c.file}" alt="${c.title}" loading="lazy"><figcaption>${c.title}${c.year ? ", " + c.year : ""}</figcaption>`;
+    const open = () => { big.src = `certificates/${c.file}`; big.alt = c.title; dlg.showModal(); };
     f.onclick = open;
     f.onkeydown = e => { if (e.key === "Enter") open(); };
     document.getElementById(type[0]).appendChild(f);
