@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annapurna’s Journal, 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef3ff;--ink:#262150;--pink:#ff5d8f;--sun:#ffd23f;--mint:#4fd1b5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:var(--paper) radial-gradient(#c5d1f5 1px,transparent 1px) 0 0/22px 22px}
+header{min-height:70vh;display:grid;place-content:center;text-align:center;padding:24px}
+h1,h2{font-family:Caveat,cursive}
+h1{font-size:clamp(3rem,11vw,6rem);line-height:1}
+h2{font-size:2.6rem;text-align:center;margin:40px 0 16px}
+header p{max-width:34rem;margin:16px auto}
+a{color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px;max-width:1000px;margin:auto;padding:16px 24px}
+figure{background:#fff;padding:10px 10px 14px;box-shadow:4px 6px 0 var(--ink);position:relative;transform:rotate(-2deg);cursor:pointer}
+figure:nth-child(even){transform:rotate(2deg)}
+figure::before{content:"";position:absolute;top:-10px;left:35%;width:30%;height:22px;background:var(--sun);opacity:.85}
+figure:nth-child(3n+2)::before{background:var(--pink)}
+figure:nth-child(3n)::before{background:var(--mint)}
+figure:hover,figure:focus{transform:none}
+figure img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+figcaption{font-family:Caveat,cursive;font-size:1.4rem;text-align:center}
+dialog{margin:auto;border:0;padding:10px;max-width:94vw}
+dialog img{max-width:90vw;max-height:85vh;display:block}
+dialog::backdrop{background:#262150dd}
+footer{text-align:center;padding:48px 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hi, I’m Annapurna ♡</h1>
+  <p>A little space for the events and experiences that have been part of my learning journey through 2025 and 2026.</p>
+  <a href="#wall">See my certificates</a>
+</header>
+<main id="wall"></main>
+<footer>Thanks for visiting. Here’s to more learning!</footer>
+<dialog onclick="this.close()"><img id="big" alt=""></dialog>
+
+<script>
+// EDIT ONLY THIS LIST. type: "Winning" or "Participation"
+const certs = [
+  {"file": "spinovate.jpeg", "title": "Resonance 2.0 Spinovate, winning position", "year": 0, "type": "Winning"},
+  {"file": "campuscrew-excellence.png", "title": "CampusCrew Certificate of Excellence", "year": 2026, "type": "Winning"},
+  {"file": "hackfusion.jpeg", "title": "HackFusion 2.0 National Hackathon", "year": 2026, "type": "Participation"},
+  {"file": "poster.jpeg", "title": "Resonance 2.0 poster presentation", "year": 0, "type": "Participation"},
+  {"file": "bis-quiz.png", "title": "BIS World Nature Conservation Day Quiz", "year": 2026, "type": "Participation"},
+  {"file": "ai-quiz.png", "title": "AI & Future Tech Quiz", "year": 2026, "type": "Participation"},
+  {"file": "quizoff.png", "title": "QuizOff AI Quiz", "year": 2026, "type": "Participation"},
+  {"file": "techquest.png", "title": "LearnDepth TechQuest", "year": 2026, "type": "Participation"},
+  {"file": "techmasters.png", "title": "TechMasters", "year": 2026, "type": "Participation"},
+  {"file": "dsa.png", "title": "Dry Run DSA Challenge", "year": 0, "type": "Participation"},
+  {"file": "git.png", "title": "Git & GitHub Masterclass", "year": 2025, "type": "Participation"},
+  {"file": "sql-advanced.jpeg", "title": "HackerRank SQL (Advanced)", "year": 2025, "type": "Skills and courses"},
+  {"file": "sql-intermediate.jpeg", "title": "HackerRank SQL (Intermediate)", "year": 2025, "type": "Skills and courses"},
+  {"file": "sql-basic.png", "title": "HackerRank SQL (Basic)", "year": 2025, "type": "Skills and courses"},
+  {"file": "efset.png", "title": "EF SET English, B2", "year": 0, "type": "Skills and courses"},
+  {"file": "be10x.png", "title": "be10x AI Tools Workshop", "year": 2025, "type": "Skills and courses"},
+];
+
+const wall = document.getElementById("wall");
+const dlg = document.querySelector("dialog");
+["Winning", "Participation", "Skills and courses"].forEach(type => {
+  wall.insertAdjacentHTML("beforeend", `<h2>${type}</h2><div class="grid" id="${type[0]}"></div>`);
+  certs.filter(c => c.type === type).sort((a, b) => b.year - a.year).forEach(c => {
+    const f = document.createElement("figure");
+    f.tabIndex = 0;
+    f.innerHTML = `<img src="certificates/${c.file}" alt="${c.title}" loading="lazy"><figcaption>${c.title}${c.year ? ", " + c.year : ""}</figcaption>`;
+    const open = () => { big.src = `certificates/${c.file}`; big.alt = c.title; dlg.showModal(); };
+    f.onclick = open;
+    f.onkeydown = e => { if (e.key === "Enter") open(); };
+    document.getElementById(type[0]).appendChild(f);
+  });
+});
+</script>
+</body>
+</html>
